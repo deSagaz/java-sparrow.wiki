@@ -1,0 +1,15 @@
+# Feedback 2017-10-05
+- Do not cover too many JS topics
+- Focus on the interface part
+- Do not have a student model
+- Domain model == large topics with questions/answers
+- Think about deadlines.
+- Piece of good news: perhaps moving deadline to week 45.
+- Core parts: interface, question database and interaction
+- **Read papers**; have a meaningful assessment (avoid multiple choice)
+  - Can you understand a program
+  - Can you create a fragment in a program
+  - Can you modify a program
+  - Independent of topic; think of assessment method
+  - Debugging
+- Next step: paper modelling
