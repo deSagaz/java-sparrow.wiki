@@ -115,7 +115,7 @@ Optionally, the following can be added:
 ```
 
 ## open
-The _open event_ type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
+The `open event` type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
 
 The data object requires:
 * `question`: the question as a string
