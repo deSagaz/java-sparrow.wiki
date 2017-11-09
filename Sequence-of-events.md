@@ -4,6 +4,7 @@ Every scene consists of a sequence of events for which an event language is desi
 The _text event_ shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
 The data objects requires
 * ‘content’: a string of the text that needs to be shown
+
 Optionally the data object can have
 * ‘contentColor’: a hexadecimal colour of the text
 * ‘contentItalic’: a Boolean indicating whether the text should be italic
@@ -68,6 +69,7 @@ The data object requires
 * “question”: the question as a string
 * “answers”: a list of answers each as a string
 * “correctAnswer”: the index of the right answer in the list of answers
+
 Optionally, the following can be added
 * "code": the code should be encoded to Base64 format and that string should be placed here
 * “wrongAnswerResponse”: the line of text shown in case the answer is wrong
@@ -111,7 +113,8 @@ The _open event_ type is another question type, namely the open ended questions.
 The data object requires
 * “question”
 * “correctAnswer”: has to be of type number
-Optional are:
+
+Optional are
 * “code”: the code snippet should be encoded to Base64 format and that string should be placed here
 * "correctAnswerResponse”
 * "correctAnswerResponseColor"
@@ -143,6 +146,7 @@ The required keys are
 * “code”: a string list of all the lines of the complete code snippet
 * “draggable_indices”: the indices of the lines of code in the ‘code’ list that need to be draggable
 * “extra”: a string list of extra lines of code to add to the draggable lines. This can be an empty list
+
 Optional are
 * “correctAnswerResponse"
 * "correctAnswerResponseColor”
@@ -187,6 +191,7 @@ The required keys are
 * "answer": the desired output of the completed code
 * "disallowLoops": Boolean for whether the user is allowed to use loops in the code or not
 Optional are
+
 * “correctAnswerResponse"
 * "correctAnswerResponseColor”
 * "correctAnswerResponseItalic"
