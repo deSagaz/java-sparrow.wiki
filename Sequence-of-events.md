@@ -1,5 +1,6 @@
 Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘id’, ‘eventType’ and ‘data’ key. The id is a number, the eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be an json object which has some required keys and some optional keys.
 
+
 The _text event_ shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
 The data objects requires
 * ‘content’: a string of the text that needs to be shown
@@ -20,6 +21,7 @@ Below an example.
 }
 ```
 
+
 The _backgroundChange event_ changes the image of the background.
 The data object requires
 * ‘image’: a string of the name of the image for the new background
@@ -32,6 +34,7 @@ This event has no other options and will look like the example below.
     }
 }
 ```
+
 
 The _animation event_ can show several images after eachother.
 The data object requires
@@ -58,6 +61,7 @@ Example:
     }
 }
 ```
+
 
 The _quiz event_ is one of the four possible question types. The quiz is a multiple choice question and can be about some code.
 The data object requires
@@ -102,6 +106,7 @@ Example:
 }
 ```
 
+
 The _open event_ type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
 The data object requires
 * “question”
@@ -130,6 +135,7 @@ Optional are:
          "correctAnswerResponseItalic":"true"
 }
 ```
+
 
 The _drag event_ is a drag and drop question. It is possible to have static lines of code and draggable lines of code. The draggable lines need to be dragged to the right place between the static lines. It is also possible to have the user drag all lines of a code snippet with the goal of placing them in the right order, since the draggable lines will be shuffled.
 The required keys are
@@ -173,6 +179,7 @@ An example:
 }
 ```
 
+
 The _codeChallenge event_ is the last question type. For this one a editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
 The required keys are
 * "question"
@@ -203,6 +210,7 @@ Example:
 }
 ```
 
+
 And lastly, the _end event_ shows the final page for a scene showing the score. The score will be shown automatically under the keys that need to be filled in manually.
 This requires
 * “banner”: a nice image fitting in with the story showing the scene is completed
@@ -218,4 +226,5 @@ An example
    "eventType":"end"
 }
 ```
+
 Additionally, hints, feedback and other remarks can be added to the events by adding the ‘hint’ key to the data object. 
