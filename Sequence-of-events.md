@@ -1,6 +1,6 @@
 Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘id’, ‘eventType’ and ‘data’ key. The id is a number, the eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be an json object which has some required keys and some optional keys.
 
-The text event shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
+The _text event_ shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
 The data objects requires
 * ‘content’: a string of the text that needs to be shown
 * Optionally the data object can have
@@ -22,7 +22,7 @@ Below an example.
 
 The backgroundChange event changes the image of the background.
 The data object requires
-•	‘image’: a string of the name of the image for the new background
+* ‘image’: a string of the name of the image for the new background
 This event has no other options and will look like the example below.
 ```json
 {
@@ -33,12 +33,12 @@ This event has no other options and will look like the example below.
 }
 ```
 
-The animation event can show several images after eachother.
+The _animation event_ can show several images after eachother.
 The data object requires
-•	“frames”: an ordered list of names of images it should show
-•	“fps”: the number for how many of the frames it should show per second
-•	“waitStart”: the number of seconds before it starts the animation
-•	“waitEnd”: the number of seconds after which the user can continue
+* “frames”: an ordered list of names of images it should show
+* “fps”: the number for how many of the frames it should show per second
+* “waitStart”: the number of seconds before it starts the animation
+* “waitEnd”: the number of seconds after which the user can continue
 This event also has no other options.
 Example:
 ```json
@@ -59,18 +59,18 @@ Example:
 }
 ```
 
-The quiz event is one of the four possible question types. The quiz is a multiple choice question.
+The _quiz event_ is one of the four possible question types. The quiz is a multiple choice question.
 The data object requires
-•	“question”: the question as a string
-•	“answers”: a list of answers each as a string
-•	“correctAnswer”: the index of the right answer in the list of answers
+* “question”: the question as a string
+* “answers”: a list of answers each as a string
+* “correctAnswer”: the index of the right answer in the list of answers
 Optionally, the following can be added
-•	“wrongAnswerResponse”: the line of text shown in case the answer is wrong
-•	“correctAnswerResponse”: the line of text shown in case the answer is correct
-•	“wrongAnswerResponseColor”
-•	“wrongAnswerResponseItalic”
-•	“correctAnswerResponseColor”
-•	“correctAnswerResponseItalic”
+* “wrongAnswerResponse”: the line of text shown in case the answer is wrong
+* “correctAnswerResponse”: the line of text shown in case the answer is correct
+* “wrongAnswerResponseColor”
+* “wrongAnswerResponseItalic”
+* “correctAnswerResponseColor”
+* “correctAnswerResponseItalic”
 
 Example:
 ```json
@@ -102,9 +102,9 @@ Example:
 
 The open event type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
 The data object requires
-•	“code”: the code snippet should be encoded to Base64 format and that string should be placed here
-•	“question”
-•	“correctAnswer”: has to be of type number
+* “code”: the code snippet should be encoded to Base64 format and that string should be placed here
+* “question”
+* “correctAnswer”: has to be of type number
 Optional are:
 •	"correctAnswerResponse”
 •	"correctAnswerResponseColor"
