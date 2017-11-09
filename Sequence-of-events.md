@@ -89,6 +89,7 @@ Optionally, the following can be added:
 ### Example:
 ```json
 {
+    "eventType": "quiz",
     "data": {
         "hint": "Determine the data type of each part of the code between the brackets.",
         "answers": [
@@ -103,14 +104,36 @@ Optionally, the following can be added:
             "console.log(“A” - “B” + “2”)"
         ],
         "correctAnswer": "1",
-        "wrongAnswerResponse": "That's okay, let's try again",
-        "correctAnswerResponse": "Hot damn I am good!",
-        "wrongAnswerResponseColor": "#1ee7e0",
-        "wrongAnswerResponseItalic": "true",
-        "correctAnswerResponseColor": "#1ee7e0",
-        "correctAnswerResponseItalic": "true"
-    },
-    "eventType": "quiz"
+        "wrongAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "Ah, that's a bummer...",
+                    "contentColor": "#1ee7e0",
+                    "contentItalic": "true",
+                    "hint": "You can read up on JS data types at the MDN"
+                }
+            },
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "Well, let's keep faith!",
+                    "contentColor": "#1ee7e0",
+                    "contentItalic": "true"
+                }
+            }
+        ],
+        "correctAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "Awesome!",
+                    "contentColor": "#1ee7e0",
+                    "contentItalic": "true"
+                }
+            }
+        ],
+    }
 }
 ```
 
