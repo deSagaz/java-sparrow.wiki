@@ -191,14 +191,14 @@ The required keys are
 * "initcode”: the code that needs to be shown in the editor. This also needs to be encoded to Base64 format, of which the string should be put here
 * "answer": the desired output of the completed code
 * "disallowLoops": Boolean for whether the user is allowed to use loops in the code or not
-Optional are
 
+Optional are
 * “correctAnswerResponse"
 * "correctAnswerResponseColor”
 * "correctAnswerResponseItalic"
 * "wrongAnswerResponse"
 * “wrongAnswerResponseColor”
-•	"wrongAnswerResponseItalic"
+* "wrongAnswerResponseItalic"
 
 Example:
 ```json
