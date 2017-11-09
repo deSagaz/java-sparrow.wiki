@@ -1,4 +1,4 @@
-Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘id’, ‘eventType’ and ‘data’ key. The id is a number, the eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be a json object which has some required keys and some optional keys.
+Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘eventType’ and ‘data’ key. The eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be a json object which has some required keys and some optional keys.
 
 
 The _text event_ shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
@@ -83,7 +83,6 @@ Optionally, the following can be added
 Example:
 ```json
 {
-    "id": 13,
     "data": {
         "hint": "Determine the data type of each part of the code between the brackets.",
         "answers": [
@@ -126,10 +125,9 @@ Optional are
 
 ```json
 {  
-      "id":64,
       "eventType":"open",
       "data":{  
-         "code":"dmFyIGNvdW50ZXI9….."
+         "code":"dmFyIGNvdW50ZXI9...",
          "question":"What is the result of this program?",
          "correctAnswer":"125",
          "wrongAnswerResponse":"I am so dead",
@@ -160,7 +158,6 @@ Optional are
 An example:
 ```json
 {
-    "id": 42,
     "eventType": "drag",
     "data": {
                "question": "Drag the code pieces from the bottom list to the right places in the upper list to create the Hello World page.",
@@ -226,7 +223,6 @@ This requires
 An example
 ```json
 {
-   "id":68,
    "data":{
       "banner":"endBanner.png",
       "content":"You completed the scene with a total score of"
