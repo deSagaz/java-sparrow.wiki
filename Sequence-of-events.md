@@ -43,6 +43,7 @@ The data object requires
 * “fps”: the number for how many of the frames it should show per second
 * “waitStart”: the number of seconds before it starts the animation
 * “waitEnd”: the number of seconds after which the user can continue
+
 This event also has no other options.
 Example:
 ```json
