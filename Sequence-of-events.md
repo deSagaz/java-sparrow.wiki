@@ -11,11 +11,11 @@ Below an example.
 
 ```json
 {
-    “eventType”: “text”,
-    “data”: {
-       “content”: “My name is Agent Sparrow. Well, my code name, that is.”,
-       “contentColor”: “#1ee7e0”,
-       “contentItalic”: “true”
+    "eventType": "text",
+    "data": {
+       "content": "My name is Agent Sparrow. Well, my code name, that is.",
+       "contentColor": "#1ee7e0",
+       "contentItalic": "true"
     }
 }
 ```
@@ -26,9 +26,9 @@ The data object requires
 This event has no other options and will look like the example below.
 ```json
 {
-    “eventType”: “backgroundChange”,
-    “data”: {
-       “image”:”tech4learn_corridor.jpg”
+    "eventType": "backgroundChange",
+    "data": {
+       "image":"tech4learn_corridor.jpg"
     }
 }
 ```
@@ -43,28 +43,29 @@ This event also has no other options.
 Example:
 ```json
 {
-    “eventType”: “animation”,
-    “data”: {
-       “frames”: [
-         “tech4learn_duckSlide_1.jpg”,
-         “tech4learn_duckSlide_2.jpg”,
-         “tech4learn_duckSlide_3.jpg”,
-         “tech4learn_duckSlide_4.jpg”,
-         “tech4learn_duckSlide_5.jpg”
+    "eventType": "animation",
+    "data": {
+       "frames": [
+         "tech4learn_duckSlide_1.jpg",
+         "tech4learn_duckSlide_2.jpg",
+         "tech4learn_duckSlide_3.jpg",
+         "tech4learn_duckSlide_4.jpg",
+         "tech4learn_duckSlide_5.jpg"
       ],
-      “fps”: 2,
-      “waitStart”: 1,
-      “waitEnd”: 1
+      "fps": 2,
+      "waitStart": 1,
+      "waitEnd": 1
     }
 }
 ```
 
-The _quiz event_ is one of the four possible question types. The quiz is a multiple choice question.
+The _quiz event_ is one of the four possible question types. The quiz is a multiple choice question and can be about some code.
 The data object requires
 * “question”: the question as a string
 * “answers”: a list of answers each as a string
 * “correctAnswer”: the index of the right answer in the list of answers
 Optionally, the following can be added
+* "code": the code should be encoded to Base64 format and that string should be placed here
 * “wrongAnswerResponse”: the line of text shown in case the answer is wrong
 * “correctAnswerResponse”: the line of text shown in case the answer is correct
 * “wrongAnswerResponseColor”
@@ -99,25 +100,26 @@ Example:
     },
     "eventType": "quiz"
 }
+```
 
 The open event type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
 The data object requires
-* “code”: the code snippet should be encoded to Base64 format and that string should be placed here
 * “question”
 * “correctAnswer”: has to be of type number
 Optional are:
-•	"correctAnswerResponse”
-•	"correctAnswerResponseColor"
-•	"correctAnswerResponseItalic”
-•	"wrongAnswerResponse"
-•	"wrongAnswerResponseColor"
-•	"wrongAnswerResponseItalic”
+* “code”: the code snippet should be encoded to Base64 format and that string should be placed here
+* "correctAnswerResponse”
+* "correctAnswerResponseColor"
+* "correctAnswerResponseItalic”
+* "wrongAnswerResponse"
+* "wrongAnswerResponseColor"
+* "wrongAnswerResponseItalic”
 
 ```json
 {  
       "id":64,
       "data":{  
-         "code":"dmFyIGNvdW50ZXI9…..”
+         "code":"dmFyIGNvdW50ZXI9….."
          "question":"What is the result of this program?",
          "correctAnswer":"125",
          "wrongAnswerResponse":"I am so dead",
@@ -131,17 +133,17 @@ Optional are:
 
 The drag event is a drag and drop question. It is possible to have static lines of code and draggable lines of code. The draggable lines need to be dragged to the right place between the static lines. It is also possible to have the user drag all lines of a code snippet with the goal of placing them in the right order, since the draggable lines will be shuffled.
 The required keys are
-•	“question”
-•	“code”: a string list of all the lines of the complete code snippet
-•	“draggable_indices”: the indices of the lines of code in the ‘code’ list that need to be draggable
-•	“extra”: a string list of extra lines of code to add to the draggable lines. This can be an empty list
+* “question”
+* “code”: a string list of all the lines of the complete code snippet
+* “draggable_indices”: the indices of the lines of code in the ‘code’ list that need to be draggable
+* “extra”: a string list of extra lines of code to add to the draggable lines. This can be an empty list
 Optional are
-•	“correctAnswerResponse"
-•	"correctAnswerResponseColor”
-•	"correctAnswerResponseItalic"
-•	"wrongAnswerResponse"
-•	“wrongAnswerResponseColor”
-•	"wrongAnswerResponseItalic"
+* “correctAnswerResponse"
+* "correctAnswerResponseColor”
+* "correctAnswerResponseItalic"
+* "wrongAnswerResponse"
+* “wrongAnswerResponseColor”
+* "wrongAnswerResponseItalic"
 An example:
 ```json
 {
@@ -173,16 +175,16 @@ An example:
 
 The codeChallenge event is the last question type. For this one a editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
 The required keys are
-•	"question"
-•	“initcode”: the code that needs to be shown in the editor. This also needs to be encoded to Base64 format, of which the string should be put here
-•	"answer": the desired output of the completed code
-•	"disallowLoops": Boolean for whether the user is allowed to use loops in the code or not
+* "question"
+* "initcode”: the code that needs to be shown in the editor. This also needs to be encoded to Base64 format, of which the string should be put here
+* "answer": the desired output of the completed code
+* "disallowLoops": Boolean for whether the user is allowed to use loops in the code or not
 Optional are
-•	“correctAnswerResponse"
-•	"correctAnswerResponseColor”
-•	"correctAnswerResponseItalic"
-•	"wrongAnswerResponse"
-•	“wrongAnswerResponseColor”
+* “correctAnswerResponse"
+* "correctAnswerResponseColor”
+* "correctAnswerResponseItalic"
+* "wrongAnswerResponse"
+* “wrongAnswerResponseColor”
 •	"wrongAnswerResponseItalic"
 
 Example:
@@ -203,8 +205,8 @@ Example:
 
 And lastly, the end event shows the final page for a scene showing the score. The score will be shown automatically under the keys that need to be filled in manually.
 This requires
-•	“banner”: a nice image fitting in with the story showing the scene is completed
-•	“content”: a message to show with the banner
+* “banner”: a nice image fitting in with the story showing the scene is completed
+* “content”: a message to show with the banner
 An example
 ```json
 {
