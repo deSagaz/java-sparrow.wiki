@@ -208,7 +208,7 @@ Optionally, the following can be added:
       "correctAnswerResponse":"I&quot;ve cracked the password! Awesome. Self-high-five!",
       "correctAnswerResponseColor":"#1ee7e0",
       "correctAnswerResponseItalic":true,
-      "initCode":"Ly8gVGhlIEZpYm9uYWNjaSB….”
+      "code":"Ly8gVGhlIEZpYm9uYWNjaSB….”
    }
 }
 ```
