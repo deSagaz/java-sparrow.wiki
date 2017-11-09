@@ -2,10 +2,10 @@ Every scene consists of a sequence of events for which an event language is desi
 
 The text event shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
 The data objects requires
-•	‘content’: a string of the text that needs to be shown
-Optionally the data object can have
-•	‘contentColor’: a hexadecimal colour of the text
-•	‘contentItalic’: a Boolean indicating whether the text should be italic
+* ‘content’: a string of the text that needs to be shown
+* Optionally the data object can have
+* ‘contentColor’: a hexadecimal colour of the text
+* ‘contentItalic’: a Boolean indicating whether the text should be italic
 
 Below an example.
 
