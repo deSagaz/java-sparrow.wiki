@@ -7,6 +7,7 @@ Optionally the data object can have
 •	‘contentColor’: a hexadecimal colour of the text
 •	‘contentItalic’: a Boolean indicating whether the text should be italic
 Below an example.
+
 ```json
 {
     “eventType”: “text”,
