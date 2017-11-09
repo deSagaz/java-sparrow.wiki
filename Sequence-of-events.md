@@ -1,4 +1,4 @@
-Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘id’, ‘eventType’ and ‘data’ key. The id is a number, the eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be an json object which has some required keys and some optional keys.
+Every scene consists of a sequence of events for which an event language is designed in json. The sequence has eight types of events (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end), each of which have certain requirements and options. Every event should have an ‘id’, ‘eventType’ and ‘data’ key. The id is a number, the eventType is the specific string that belongs to the event (text, backgroundChange, animation, quiz, open, drag, codeChallenge and end) and the data should be a json object which has some required keys and some optional keys.
 
 
 The _text event_ shows the lines of text of the story. Every text event shows the text on one page, so the story should be divided to fit the text on the pages.
@@ -37,7 +37,7 @@ This event has no other options and will look like the example below.
 ```
 
 
-The _animation event_ can show several images after eachother.
+The _animation event_ can show several images after each other.
 The data object requires
 * “frames”: an ordered list of names of images it should show
 * “fps”: the number for how many of the frames it should show per second
@@ -85,7 +85,7 @@ Example:
 {
     "id": 13,
     "data": {
-        "hint": "Determine the datatype of each part of the code between the brackets.",
+        "hint": "Determine the data type of each part of the code between the brackets.",
         "answers": [
             "“122”, NAN",
             "5, error",
@@ -159,7 +159,7 @@ An example:
 ```json
 {
     "id": 42,
-    "eventType": "DragAndDrop",
+    "eventType": "drag",
     "data": {
                "question": "Drag the code pieces from the bottom list to the right places in the upper list to create the Hello World page.",
                "code":
@@ -185,7 +185,7 @@ An example:
 ```
 
 
-The _codeChallenge event_ is the last question type. For this one a editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
+The _codeChallenge event_ is the last question type. For this one an editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
 The required keys are
 * "question"
 * "initcode”: the code that needs to be shown in the editor. This also needs to be encoded to Base64 format, of which the string should be put here
