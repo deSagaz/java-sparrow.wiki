@@ -127,6 +127,7 @@ Optional are
 ```json
 {  
       "id":64,
+      "eventType":"open",
       "data":{  
          "code":"dmFyIGNvdW50ZXI9….."
          "question":"What is the result of this program?",
