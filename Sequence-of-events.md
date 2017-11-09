@@ -138,6 +138,7 @@ Optional are
          "wrongAnswerResponseItalic":"true",
          "correctAnswerResponseColor":"#1ee7e0",
          "correctAnswerResponseItalic":"true"
+       }
 }
 ```
 
