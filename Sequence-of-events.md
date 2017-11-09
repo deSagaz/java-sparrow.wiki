@@ -20,7 +20,7 @@ Below an example.
 }
 ```
 
-The backgroundChange event changes the image of the background.
+The _backgroundChange event_ changes the image of the background.
 The data object requires
 * ‘image’: a string of the name of the image for the new background
 This event has no other options and will look like the example below.
@@ -102,7 +102,7 @@ Example:
 }
 ```
 
-The open event type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
+The _open event_ type is another question type, namely the open ended questions. This question can be about a code snippet, but the answer can only be a number.
 The data object requires
 * “question”
 * “correctAnswer”: has to be of type number
@@ -131,7 +131,7 @@ Optional are:
 }
 ```
 
-The drag event is a drag and drop question. It is possible to have static lines of code and draggable lines of code. The draggable lines need to be dragged to the right place between the static lines. It is also possible to have the user drag all lines of a code snippet with the goal of placing them in the right order, since the draggable lines will be shuffled.
+The _drag event_ is a drag and drop question. It is possible to have static lines of code and draggable lines of code. The draggable lines need to be dragged to the right place between the static lines. It is also possible to have the user drag all lines of a code snippet with the goal of placing them in the right order, since the draggable lines will be shuffled.
 The required keys are
 * “question”
 * “code”: a string list of all the lines of the complete code snippet
@@ -173,7 +173,7 @@ An example:
 }
 ```
 
-The codeChallenge event is the last question type. For this one a editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
+The _codeChallenge event_ is the last question type. For this one a editor is shown with some initialized code. The user has to complete the code so it will have the correct output.
 The required keys are
 * "question"
 * "initcode”: the code that needs to be shown in the editor. This also needs to be encoded to Base64 format, of which the string should be put here
@@ -203,7 +203,7 @@ Example:
 }
 ```
 
-And lastly, the end event shows the final page for a scene showing the score. The score will be shown automatically under the keys that need to be filled in manually.
+And lastly, the _end event_ shows the final page for a scene showing the score. The score will be shown automatically under the keys that need to be filled in manually.
 This requires
 * “banner”: a nice image fitting in with the story showing the scene is completed
 * “content”: a message to show with the banner
@@ -218,3 +218,4 @@ An example
    "eventType":"end"
 }
 ```
+Additionally, hints, feedback and other remarks can be added to the events by adding the ‘hint’ key to the data object. 
