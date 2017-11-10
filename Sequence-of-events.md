@@ -151,17 +151,28 @@ Optionally, the following can be added:
 
 ```json
 {  
-      "eventType":"open",
-      "data":{  
-         "code":"dmFyIGNvdW50ZXI9...",
-         "question":"What is the result of this program?",
-         "correctAnswer":"125",
-         "wrongAnswerResponse":"I am so dead",
-         "correctAnswerResponse":"I. am. A. GENIUS!  SPARROW IS GOING TO SAVE THE DAY!",
-         "wrongAnswerResponseColor":"#1ee7e0",
-         "wrongAnswerResponseItalic":"true",
-         "correctAnswerResponseColor":"#1ee7e0",
-         "correctAnswerResponseItalic":"true"
+    "eventType":"open",
+    "data": {  
+        "code":"dmFyIGNvdW50ZXI9...",
+        "question":"What is the result of this program?",
+        "correctAnswer":"125",
+        "wrongAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "What is this, agent? Let's try another one...",
+                    "hint": "You can read up on JS data types at the MDN"
+                }
+            }
+        ],
+        "correctAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "I am impressed. But, can you handle this one:"
+                }
+            }
+        ],
        }
 }
 ```
