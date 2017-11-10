@@ -195,25 +195,45 @@ Optionally, the following can be added:
 {
     "eventType": "drag",
     "data": {
-               "question": "Drag the code pieces from the bottom list to the right places in the upper list to create the Hello World page.",
-               "code":
-                  ["var status = “closed”",
-                  "var action = “open”",
-                    "switch (action)",
-                  "{case “lock”:",
-                   "status = “locked”;",
-                  "break;",
-                  "case “open”:",
-                    "status = “open”;",
-                    "break,}"
-                ],
-      "draggable_indices":[3,4, 6, 7],
-      "extra":["{care “var”:", "switch(status)"],
-      "correctAnswerResponseColor":"#1ee7e0",
-      "correctAnswerResponseItalic":"true",
-      "wrongAnswerResponse":"I'm not going to get anywhere like this!",
-      "wrongAnswerResponseColor":"#1ee7e0",
-      "wrongAnswerResponseItalic":"true"
+        "question": "Drag the code pieces to open the elevator door.",
+        "code": [
+        	"var status = “closed”",
+            "var action = “open”",
+            "switch (action)",
+            "{case “lock”:",
+            "status = “locked”;",
+            "break;",
+            "case “open”:",
+            "status = “open”;",
+            "break,}"
+        ],
+        "draggable_indices":[3, 4, 6, 7],
+        "extra":[
+        	"{care “var”:",
+        	"switch(status)"
+        ],
+	"wrongAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "That is a tough one... How much longer will I be in this place..."
+                }
+            }
+        ],
+        "correctAnswerResponse": [
+            {
+                "eventType": "text",
+                "data": {
+                    "content": "You really do have a knack for this, Sparrow! Time to run!"
+                }
+            },
+            {
+                "eventType": "end",
+                "data": {
+                    "content": "Let's survive just a bit longer..."
+                }
+            }
+        ],
     }
 }
 ```
