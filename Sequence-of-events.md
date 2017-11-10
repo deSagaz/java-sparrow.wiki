@@ -197,7 +197,7 @@ Optionally, the following can be added:
     "data": {
         "question": "Drag the code pieces to open the elevator door.",
         "code": [
-        	"var status = “closed”",
+            "var status = “closed”",
             "var action = “open”",
             "switch (action)",
             "{case “lock”:",
@@ -247,22 +247,19 @@ The data object requires:
 * `answer`: the desired output of the completed code
 * `disallowLoops`: Boolean for whether the user is allowed to use loops in the code or not
 
-Optionally, the following can be added:
-* `wrongAnswerResponse`: a branch of other events if given answer was wrong
-* `correctAnswerResponse`: a branch of other events if given answer was correct
+This event has no optional options.
+
+*Note that a wrong answer is not possible for this question type; user will receive feedback until success.*
 
 ### Example:
 ```json
 {
    "eventType":"codeChallenge",
-   "data":{
-      "question":"Figure out the password to the laser grid admin panel.",
-      "answer":6765,
-      "disallowLoops":true,
-      "correctAnswerResponse":"I&quot;ve cracked the password! Awesome. Self-high-five!",
-      "correctAnswerResponseColor":"#1ee7e0",
-      "correctAnswerResponseItalic":true,
-      "code":"Ly8gVGhlIEZpYm9uYWNjaSB….”
+   "data": {
+      "question": "Figure out the password to the laser grid admin panel.",
+      "answer": 6765,
+      "disallowLoops": true,
+      "code": "Ly8gVGhlIEZpYm9uYWNjaSB...”
    }
 }
 ```
@@ -279,18 +276,18 @@ Optionally, the following can be added:
 ### Example
 ```json
 {
+   "eventType": "end",
    "data":{
-      "banner":"endBanner.png",
-      "content":"You completed the scene with a total score of"
-   },
-   "eventType":"end"
+      "banner": "myBanner.png",
+      "content": "You completed the scene with a total score of"
+   }
 }
 ```
 
 ## Generic event properties
 
 The following attributes work on all event types:
-* `contentColor`: a hexadecimal colour of the text _(default: white)_
-* `contentItalic`: a Boolean indicating whether the text should be italic _(default: off)_
-* `hint`: Hints, feedback and other remarks can be added to the events by adding the `hint` key to the data object. 
+* `contentColor`: a hexadecimal colour of the main text _(default: white)_
+* `contentItalic`: a Boolean indicating whether the main text should be italic _(default: off)_
+* `hint`: Hints, feedback and other remarks can be added to the events by adding the `hint` key to the data object; the button is displayed with an ambiguous question mark
 * `code`: the code should be encoded in Base64 format - that string should be placed here; is displayed below main text
